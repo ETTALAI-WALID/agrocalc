@@ -1,0 +1,82 @@
+:root {
+  --green: #2f6b3a;
+  --green-light: #e8f2e6;
+  --soil: #6b4f2f;
+  --bg: #faf8f3;
+  --text: #22261f;
+  --muted: #6a7064;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+header {
+  background: var(--green);
+  color: #fff;
+  padding: 1.5rem 1rem;
+  text-align: center;
+}
+header h1 { margin: 0; font-size: 2rem; }
+header p { margin: 0.3rem 0 0; opacity: 0.9; }
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 1rem;
+}
+.tab {
+  border: 1px solid var(--green);
+  background: #fff;
+  color: var(--green);
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.tab.active { background: var(--green); color: #fff; }
+
+main { max-width: 640px; margin: 0 auto; padding: 0 1rem 2rem; }
+
+.panel { display: none; background: #fff; border-radius: var(--radius); padding: 1.25rem; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.panel.active { display: block; }
+.panel h2 { margin: 0 0 0.25rem; color: var(--soil); }
+.hint { margin: 0 0 1rem; color: var(--muted); }
+.note { color: var(--muted); font-size: 0.85rem; margin-top: 0.75rem; }
+
+form { display: grid; gap: 0.75rem; }
+.row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; }
+.row[hidden] { display: none; }
+label { display: grid; gap: 0.25rem; font-size: 0.9rem; font-weight: 600; }
+input, select {
+  font: inherit;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid #cfd4c8;
+  border-radius: 6px;
+  background: #fff;
+}
+input:focus, select:focus { outline: 2px solid var(--green); border-color: transparent; }
+
+.result { margin-top: 1.25rem; display: grid; gap: 0.4rem; }
+.item {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.55rem 0.75rem;
+  background: var(--green-light);
+  border-radius: 6px;
+}
+.item.main { background: var(--green); color: #fff; font-size: 1.1rem; }
+.item b { text-align: right; }
+.error { padding: 0.6rem 0.75rem; background: #fdecea; color: #8a1c13; border-radius: 6px; }
+
+footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 1rem; }

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AgroCalc — Agronomy calculators</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>🌾 AgroCalc</h1>
+    <p>Quick agronomy calculators for the field: fertilizer, seeding rate, irrigation and yield.</p>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="fert">Fertilizer</button>
+    <button class="tab" data-tab="seed">Seeding rate</button>
+    <button class="tab" data-tab="irr">Irrigation</button>
+    <button class="tab" data-tab="yield">Yield estimate</button>
+  </nav>
+
+  <main>
+    <!-- Fertilizer -->
+    <section id="fert" class="panel active">
+      <h2>Fertilizer requirement</h2>
+      <p class="hint">How much product do I need to apply a given nutrient rate?</p>
+      <form data-calc="fert">
+        <label>Fertilizer
+          <select name="fertilizer" id="fertSelect"></select>
+        </label>
+        <div class="row" id="customGrade" hidden>
+          <label>N % <input name="gn" type="number" step="any" min="0" value="10" /></label>
+          <label>P₂O₅ % <input name="gp" type="number" step="any" min="0" value="10" /></label>
+          <label>K₂O % <input name="gk" type="number" step="any" min="0" value="10" /></label>
+        </div>
+        <div class="row">
+          <label>Nutrient to target
+            <select name="nutrient">
+              <option value="n">N</option>
+              <option value="p">P₂O₅</option>
+              <option value="k">K₂O</option>
+            </select>
+          </label>
+          <label>Target rate (kg/ha) <input name="target" type="number" step="any" min="0" value="120" /></label>
+        </div>
+        <div class="row">
+          <label>Area (ha) <input name="area" type="number" step="any" min="0" value="10" /></label>
+          <label>Bag size (kg) <input name="bag" type="number" step="any" min="0" value="50" /></label>
+        </div>
+      </form>
+      <div class="result" id="fert-result"></div>
+    </section>
+
+    <!-- Seeding -->
+    <section id="seed" class="panel">
+      <h2>Seeding rate</h2>
+      <p class="hint">Seed quantity needed to reach a target plant stand.</p>
+      <form data-calc="seed">
+        <div class="row">
+          <label>Target plants / m² <input name="plants" type="number" step="any" min="0" value="250" /></label>
+          <label>Thousand-kernel weight (g) <input name="tkw" type="number" step="any" min="0" value="45" /></label>
+        </div>
+        <div class="row">
+          <label>Germination (%) <input name="germ" type="number" step="any" min="0" max="100" value="95" /></label>
+          <label>Field emergence (%) <input name="emerg" type="number" step="any" min="0" max="100" value="85" /></label>
+        </div>
+        <label>Area (ha) <input name="area" type="number" step="any" min="0" value="10" /></label>
+      </form>
+      <div class="result" id="seed-result"></div>
+    </section>
+
+    <!-- Irrigation -->
+    <section id="irr" class="panel">
+      <h2>Irrigation requirement</h2>
+      <p class="hint">FAO-56 method: ETc = ET₀ × Kc, minus effective rainfall, divided by system efficiency.</p>
+      <form data-calc="irr">
+        <label>Crop (sets Kc)
+          <select name="crop" id="cropSelect"></select>
+        </label>
+        <div class="row">
+          <label>ET₀ for the period (mm) <input name="et0" type="number" step="any" min="0" value="35" /></label>
+          <label>Kc <input name="kc" type="number" step="0.01" min="0" value="1.15" /></label>
+        </div>
+        <div class="row">
+          <label>Effective rain (mm) <input name="rain" type="number" step="any" min="0" value="5" /></label>
+          <label>System efficiency (%) <input name="eff" type="number" step="any" min="1" max="100" value="85" /></label>
+        </div>
+        <label>Area (ha) <input name="area" type="number" step="any" min="0" value="10" /></label>
+      </form>
+      <div class="result" id="irr-result"></div>
+      <p class="note">Typical system efficiency: drip 90%, sprinkler 75–85%, furrow 50–65%.</p>
+    </section>
+
+    <!-- Yield -->
+    <section id="yield" class="panel">
+      <h2>Cereal yield estimate</h2>
+      <p class="hint">Estimate from yield components counted in the field.</p>
+      <form data-calc="yield">
+        <div class="row">
+          <label>Ears / m² <input name="ears" type="number" step="any" min="0" value="550" /></label>
+          <label>Grains / ear <input name="grains" type="number" step="any" min="0" value="40" /></label>
+        </div>
+        <div class="row">
+          <label>Thousand-kernel weight (g) <input name="tkw" type="number" step="any" min="0" value="42" /></label>
+          <label>Area (ha) <input name="area" type="number" step="any" min="0" value="10" /></label>
+        </div>
+      </form>
+      <div class="result" id="yield-result"></div>
+    </section>
+  </main>
+
+  <footer>
+    Results are estimates for planning. Adjust to soil analysis and local advice.
+  </footer>
+
+  <script src="calc.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
